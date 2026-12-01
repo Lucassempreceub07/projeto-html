@@ -24,20 +24,20 @@
             </div>
 
             <button type="submit" class="btn-primary-entrar">Entrar</button>
+            <button type="reset" class="btn-limpar">Limpar</button>
             <a href="esqueceusenha.html" class="link">Esqueceu sua Senha</a>
             <a href="cadastro.html" class="link">Não tem conta? Cadastre-se</a>
         </form>
     </div>
+
+    <script>
+        function entrar() {
+            let usuario = document.getElementById("usuario").value;
+            usuario = usuario.trim();
+            alert("Bem-vindo, " + usuario + "!");
+            window.location.href = "agendamento.html";
+            return false;
+        }
+    </script>
 </body>
-
-<script>
-    let tentativas = 0;
-
-    function entrar() {
-        tentativas = tentativas + 1;
-        alert("Tentativa de login número " + tentativas);
-        return false;
-    }
-</script>
-
 </html>
