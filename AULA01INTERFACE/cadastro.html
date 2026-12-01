@@ -10,7 +10,7 @@
     <div class="caixa">
         <h2>Cadastro</h2>
 
-        <form onsubmit="return false;">
+        <form onsubmit="return cadastrar();">
             <label for="nome">Nome*</label><br>
             <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
             <br><br>
@@ -45,5 +45,22 @@
             <a href="pasta.html" class="link">Já tem conta? Entrar</a>
         </form>
     </div>
+
+<script>
+    const TAMANHO_MINIMO_SENHA = 6;
+
+    function cadastrar() {
+        const senha = document.getElementById("senha").value;
+
+        if (senha.length < TAMANHO_MINIMO_SENHA) {
+            alert("A senha precisa ter pelo menos " + TAMANHO_MINIMO_SENHA + " caracteres.");
+            return false;
+        }
+
+        alert("Cadastro realizado com sucesso!");
+        return false;
+    }
+</script>
+
 </body>
 </html>

@@ -10,7 +10,7 @@
     <div class="caixa">
         <h2>Agendamento de Vacina</h2>
 
-        <form onsubmit="return false;">
+        <form onsubmit="return agendar();">
             <label for="nomecrianca">Nome da criança*</label><br>
             <input type="text" id="nomecrianca" name="nomecrianca" required placeholder="Digite o nome da criança">
             <br><br>
@@ -55,5 +55,27 @@
             <a href="pasta.html" class="link">Voltar</a>
         </form>
     </div>
+
+<script>
+    function agendar() {
+        const nome = document.getElementById("nomecrianca").value;
+        const vacina = document.getElementById("vacina").selectedOptions[0].text;
+        const data = document.getElementById("data").value;
+        const horario = document.getElementById("horario").value;
+
+        const partes = data.split("-");
+        const dataFormatada = partes[2] + "/" + partes[1] + "/" + partes[0];
+
+        alert(
+            "Vacina agendada com sucesso!\n" +
+            "Criança: " + nome + "\n" +
+            "Vacina: " + vacina + "\n" +
+            "Data: " + dataFormatada + "\n" +
+            "Horário: " + horario
+        );
+        return false;
+    }
+</script>
+
 </body>
 </html>

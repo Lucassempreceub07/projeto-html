@@ -10,7 +10,7 @@
     <div class="caixa">
         <h2>Login</h2>
 
-        <form onsubmit="return false;">
+        <form onsubmit="return entrar();">
             <label for="usuario">Usuário*</label><br>
             <input type="text" id="usuario" name="usuario" required placeholder="Digite seu usuário">
             <br><br>
@@ -29,4 +29,15 @@
         </form>
     </div>
 </body>
+
+<script>
+    let tentativas = 0;
+
+    function entrar() {
+        tentativas = tentativas + 1;
+        alert("Tentativa de login número " + tentativas);
+        return false;
+    }
+</script>
+
 </html>
